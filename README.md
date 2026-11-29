@@ -20,7 +20,9 @@
 
 - [Теория и источники](theory/overview.md)
 - [Протокол эксперимента и шкала](analysis/methodology.md)
+- [Версии промптов](prompts/README.md) и [пять модельных брифов](datasets/)
+- [Основные запросы](experiments/main-requests.md), [условия запуска](experiments/run-conditions.md) и [исходные результаты](experiments/main-results.jsonl)
 - [Текущее состояние](PROGRESS.md)
 - [Дневник исследования](RESEARCH_LOG.md)
 
-Далее появятся `prompts/`, `datasets/`, `experiments/`, `final/`, `coursework/` и `defense/`. Папки добавляются вместе с материалами соответствующего этапа.
+Итоговый промпт, курсовая и материалы защиты появятся после анализа результатов.
