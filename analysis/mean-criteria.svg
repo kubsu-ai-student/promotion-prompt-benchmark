@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595" height="330" viewBox="0 0 595 330" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Средние баллы по критериям</title>
+  <desc id="chart-desc">Четыре группы версий, по три столбца в порядке релевантность, конкретность, применимость. Максимум 5 баллов.</desc>
+  <rect width="595" height="330" fill="#fff"/>
+  <g font-family="Arial, sans-serif" fill="#13253a">
+    <text x="24" y="34" font-size="21" font-weight="700">Средние баллы по критериям</text>
+    <path d="M57 216h507" stroke="#d6e0ea"/><text x="43" y="220" font-size="13" text-anchor="end">1</text>
+    <path d="M57 182h507" stroke="#d6e0ea"/><text x="43" y="186" font-size="13" text-anchor="end">2</text>
+    <path d="M57 148h507" stroke="#d6e0ea"/><text x="43" y="152" font-size="13" text-anchor="end">3</text>
+    <path d="M57 114h507" stroke="#d6e0ea"/><text x="43" y="118" font-size="13" text-anchor="end">4</text>
+    <path d="M57 80h507" stroke="#d6e0ea"/><text x="43" y="84" font-size="13" text-anchor="end">5</text>
+    <path d="M57 250h507" stroke="#8496a8"/><text x="43" y="254" font-size="13" text-anchor="end">0</text>
+    <rect x="72" y="148" width="28" height="102" rx="2" fill="#245d87"/><text x="86" y="141" text-anchor="middle" font-size="11">3,00</text>
+    <rect x="106" y="156.5" width="28" height="93.5" rx="2" fill="#146c61"/><text x="120" y="149.5" text-anchor="middle" font-size="11">2,75</text>
+    <rect x="140" y="165" width="28" height="85" rx="2" fill="#9a581b"/><text x="154" y="158" text-anchor="middle" font-size="11">2,50</text>
+    <text x="120" y="274" text-anchor="middle" font-size="15">V1</text>
+    <rect x="200" y="156.5" width="28" height="93.5" rx="2" fill="#245d87"/><text x="214" y="149.5" text-anchor="middle" font-size="11">2,75</text>
+    <rect x="234" y="165" width="28" height="85" rx="2" fill="#146c61"/><text x="248" y="158" text-anchor="middle" font-size="11">2,50</text>
+    <rect x="268" y="182" width="28" height="68" rx="2" fill="#9a581b"/><text x="282" y="175" text-anchor="middle" font-size="11">2,00</text>
+    <text x="248" y="274" text-anchor="middle" font-size="15">V2</text>
+    <rect x="328" y="156.5" width="28" height="93.5" rx="2" fill="#245d87"/><text x="342" y="149.5" text-anchor="middle" font-size="11">2,75</text>
+    <rect x="362" y="148" width="28" height="102" rx="2" fill="#146c61"/><text x="376" y="141" text-anchor="middle" font-size="11">3,00</text>
+    <rect x="396" y="156.5" width="28" height="93.5" rx="2" fill="#9a581b"/><text x="410" y="149.5" text-anchor="middle" font-size="11">2,75</text>
+    <text x="376" y="274" text-anchor="middle" font-size="15">V3</text>
+    <rect x="456" y="182" width="28" height="68" rx="2" fill="#245d87"/><text x="470" y="175" text-anchor="middle" font-size="11">2,00</text>
+    <rect x="490" y="156.5" width="28" height="93.5" rx="2" fill="#146c61"/><text x="504" y="149.5" text-anchor="middle" font-size="11">2,75</text>
+    <rect x="524" y="182" width="28" height="68" rx="2" fill="#9a581b"/><text x="538" y="175" text-anchor="middle" font-size="11">2,00</text>
+    <text x="504" y="274" text-anchor="middle" font-size="15">V4</text>
+    <rect x="65" y="297" width="13" height="13" fill="#245d87"/><text x="85" y="308" font-size="13">Релевантность</text>
+    <rect x="235" y="297" width="13" height="13" fill="#146c61"/><text x="255" y="308" font-size="13">Конкретность</text>
+    <rect x="405" y="297" width="13" height="13" fill="#9a581b"/><text x="425" y="308" font-size="13">Применимость</text>
+  </g>
+</svg>
