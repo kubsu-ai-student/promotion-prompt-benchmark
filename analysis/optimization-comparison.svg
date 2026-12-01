@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="280" viewBox="0 0 600 280" role="img" aria-labelledby="tit desc">
+  <title id="tit">Баллы на новых нишах</title>
+  <desc id="desc">На N6 и N7 обе версии получили 12 из 15. Целевой уровень для V5 составляет 14.</desc>
+  <rect width="600" height="280" fill="#ffffff"/>
+  <g font-family="Arial, sans-serif" fill="#17283c">
+    <text x="24" y="34" font-weight="700" font-size="21">Баллы на новых нишах</text>
+    <text x="24" y="56" font-size="13">Оценки Qwen, максимум 15 баллов</text>
+    <path d="M104 71v154 M191 71v154 M278 71v154 M365 71v154 M452 71v154 M539 71v154" stroke="#dbe4ed"/>
+    <path d="M510 66v159" stroke="#92600d" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="510" y="79" text-anchor="end" font-size="12" fill="#744900">Порог 14</text>
+    <rect x="104" y="92" width="348" height="17" rx="3" fill="#38658a"/>
+    <rect x="104" y="116" width="348" height="17" rx="3" fill="#176a61"/>
+    <rect x="104" y="158" width="348" height="17" rx="3" fill="#38658a"/>
+    <rect x="104" y="182" width="348" height="17" rx="3" fill="#176a61"/>
+    <g font-size="13" text-anchor="end"><text x="92" y="104">N6 · V1</text><text x="92" y="128">N6 · V5</text><text x="92" y="170">N7 · V1</text><text x="92" y="194">N7 · V5</text></g>
+    <g font-size="13" font-weight="700"><text x="461" y="105">12</text><text x="461" y="129">12</text><text x="461" y="171">12</text><text x="461" y="195">12</text></g>
+    <g font-size="12" text-anchor="middle"><text x="104" y="246">0</text><text x="191" y="246">3</text><text x="278" y="246">6</text><text x="365" y="246">9</text><text x="452" y="246">12</text><text x="539" y="246">15</text></g>
+  </g>
+</svg>
