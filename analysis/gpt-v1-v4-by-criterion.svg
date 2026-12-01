@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="299" viewBox="0 0 720 299" role="img" aria-labelledby="title description">
+  <title id="title">Средние оценки по критериям</title>
+  <desc id="description">Релевантность — V1 4,25, V4 5,00. Конкретность — V1 4,75, V4 5,00. Применимость — V1 3,75, V4 4,00</desc>
+  <rect width="720" height="299" fill="#ffffff"/>
+  <g font-family="Arial, sans-serif" fill="#17283c">
+    <text x="24" y="34" font-size="22" font-weight="700">Средние оценки по критериям</text>
+    <text x="24" y="60" font-size="14">Описательная сводка четырёх ниш GPT, максимум 5</text>
+    <rect x="543" y="49" width="13" height="13" rx="2" fill="#38658a"/><text x="563" y="61" font-size="14">V1</text>
+    <rect x="613" y="49" width="13" height="13" rx="2" fill="#176a61"/><text x="633" y="61" font-size="14">V4</text>
+    <path d="M170 91V259" stroke="#dbe4ed"/><text x="170" y="282" text-anchor="middle" font-size="13">0</text>
+    <path d="M262 91V259" stroke="#dbe4ed"/><text x="262" y="282" text-anchor="middle" font-size="13">1</text>
+    <path d="M354 91V259" stroke="#dbe4ed"/><text x="354" y="282" text-anchor="middle" font-size="13">2</text>
+    <path d="M446 91V259" stroke="#dbe4ed"/><text x="446" y="282" text-anchor="middle" font-size="13">3</text>
+    <path d="M538 91V259" stroke="#dbe4ed"/><text x="538" y="282" text-anchor="middle" font-size="13">4</text>
+    <path d="M630 91V259" stroke="#dbe4ed"/><text x="630" y="282" text-anchor="middle" font-size="13">5</text>
+    <text x="156" y="123" text-anchor="end" font-size="15" font-weight="650">Релевантность</text>
+    <rect x="170" y="102" width="391" height="15" rx="3" fill="#38658a"/><text x="569" y="114" font-size="13">4,25</text>
+    <rect x="170" y="123" width="460" height="15" rx="3" fill="#176a61"/><text x="638" y="135" font-size="13">5,00</text>
+    <text x="156" y="178" text-anchor="end" font-size="15" font-weight="650">Конкретность</text>
+    <rect x="170" y="157" width="437" height="15" rx="3" fill="#38658a"/><text x="615" y="169" font-size="13">4,75</text>
+    <rect x="170" y="178" width="460" height="15" rx="3" fill="#176a61"/><text x="638" y="190" font-size="13">5,00</text>
+    <text x="156" y="233" text-anchor="end" font-size="15" font-weight="650">Применимость</text>
+    <rect x="170" y="212" width="345" height="15" rx="3" fill="#38658a"/><text x="523" y="224" font-size="13">3,75</text>
+    <rect x="170" y="233" width="368" height="15" rx="3" fill="#176a61"/><text x="546" y="245" font-size="13">4,00</text>
+  </g>
+</svg>
