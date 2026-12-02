@@ -1,120 +1,194 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Соберите запрос для стратегии продвижения проекта на основе экспериментального промпта V4.">
-  <title>Генератор стратегий продвижения</title>
+  <meta name="description" content="Соберите промпт для стратегии продвижения с учётом ниши, целей и ресурсов проекта.">
+  <title>Стратегия — генератор промптов для продвижения</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="prompt-v4.js"></script>
+  <script defer src="demo-data.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/SplitText.min.js"></script>
+  <script defer src="vendor/Flip.min.js"></script>
+  <script defer src="vendor/MotionPathPlugin.min.js"></script>
+  <script type="module" src="motion.js"></script>
 </head>
 <body>
   <a class="skip" href="#builder">К конструктору</a>
   <header class="top">
     <div class="shell top-inner">
-      <a class="brand" href="#" aria-label="Генератор, в начало"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Стратегия<span class="brand-accent">.</span></a>
-      <nav aria-label="Разделы"><a href="#builder">Конструктор</a><a href="#guide">Инструкция</a><a href="#benefits">Преимущества</a><a href="#project">О проекте</a></nav>
+      <a class="brand" href="#" aria-label="Стратегия, в начало"><img src="mark.svg" alt="" width="34" height="34"><span>Стратегия<span class="brand-dot">.</span></span></a>
+      <nav aria-label="Разделы"><a href="#builder">Конструктор</a><a href="#examples">Примеры</a><a href="#project">О проекте</a></nav>
+      <button class="theme" id="theme" type="button" aria-label="Включить светлую тему" title="Переключить тему">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>
+      </button>
     </div>
   </header>
   <main>
-    <section class="intro shell">
-      <div>
-        <p class="eyebrow">Инструмент для продвижения проектов</p>
-        <h1>Генератор стратегий<br class="desktop"> продвижения<span>.</span></h1>
-        <p class="intro-copy">Получите структурированный запрос для стратегии продвижения с учётом вашей ниши, целей и доступных ресурсов. Заполните бриф, а конструктор соберёт промпт для ChatGPT.</p>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> Конструктор промптов</p>
+        <h1 id="hero-title"><span>От идеи к</span><em>стратегии</em><span>продвижения</span></h1>
+        <p class="hero-description">Опишите проект, цели и ресурсы. Конструктор соберёт промпт, по которому ChatGPT предложит стратегию продвижения.</p>
+        <div class="hero-actions"><a class="button primary" href="#builder">Собрать промпт <span aria-hidden="true">↗</span></a><a class="text-link" href="#examples">Посмотреть примеры <span aria-hidden="true">↓</span></a></div>
       </div>
-      <aside class="intro-aside">
-        <p class="eyebrow">Готовый запрос</p>
-        <p class="aside-title">Стратегия из вашего брифа</p>
-        <p>Подходит предпринимателям, специалистам и авторам проектов. Достаточно описать проект, без изучения промпт-инжиниринга.</p>
-        <a href="#builder">Заполнить бриф</a>
-      </aside>
-    </section>
-    <section class="shell workspace" id="builder" aria-label="Конструктор промпта">
-      <form class="card form" id="project-form">
-        <div class="card-title"><div><h2>Бриф проекта</h2><p>Обязательно только описание. Остальные поля заполняйте, если данные известны.</p></div></div>
-        <div class="form-actions"><button type="button" class="button secondary" id="example">Заполнить пример</button><button type="reset" class="button quiet">Очистить</button></div>
-        <fieldset>
-          <legend>О проекте</legend>
-          <div class="fields">
-            <label>Название проекта<input name="name" placeholder="Например, Открытая мастерская"></label>
-            <label>Тип проекта<select name="type" id="project-type"><option value="">Не указан</option><option>Бизнес или коммерческая услуга</option><option>Общественная инициатива</option><option>Образовательный проект</option><option>Культурный проект</option><option>Цифровой продукт</option><option value="custom">Свой вариант</option></select></label>
-            <label class="wide" id="custom-wrap" hidden>Свой тип проекта<input name="customType" placeholder="Например, студенческий клуб"></label>
-            <label class="wide">Описание продукта, услуги или проекта <span class="required" aria-hidden="true">*</span><textarea name="description" required rows="3" placeholder="Что вы предлагаете и какую задачу решаете?"></textarea></label>
-            <label>География продвижения<input name="geography" placeholder="Город, район или онлайн"></label>
-            <label>Целевая аудитория<input name="audience" placeholder="Для кого предназначен проект"></label>
+      <figure class="diagram" aria-labelledby="diagram-caption">
+        <div class="diagram-head"><span><i></i> Схема конструктора</span><span>V4</span></div>
+        <div class="diagram-stage">
+          <div class="diagram-graph" aria-hidden="true">
+            <svg class="diagram-lines" viewBox="0 0 600 400" preserveAspectRatio="none">
+              <g class="diagram-rings"><ellipse cx="300" cy="200" rx="122" ry="113"/><ellipse cx="300" cy="200" rx="155" ry="149"/><path d="M300 24v352M138 200h324"/></g>
+              <g class="routes">
+                <path id="route-in" d="M33 95H114Q148 95 173 121L229 177"/>
+                <path d="M33 147H124Q151 147 173 167L227 191M33 200h194M33 253H124Q151 253 173 233L227 209M33 305H114Q148 305 173 279L229 223"/>
+                <path id="route-out" d="M371 177L427 121Q452 95 486 95H567"/>
+                <path d="M373 191L431 174Q455 165 486 165H567M373 209L431 226Q455 235 486 235H567M371 223L427 279Q452 305 486 305H567"/>
+              </g>
+              <circle class="signal" data-route="route-in" r="3.3"/><circle class="signal" data-route="route-out" r="3.3"/>
+            </svg>
+            <div class="core-frame">
+              <div id="core-scene"></div>
+              <svg class="core-fallback" viewBox="0 0 260 260">
+                <defs><linearGradient id="facet" x2=".8" y2="1"><stop stop-color="#dfcaff"/><stop offset=".48" stop-color="#9665f3"/><stop offset="1" stop-color="#431cab"/></linearGradient><linearGradient id="edge" x2="1" y2="1"><stop stop-color="#f0ddff"/><stop offset="1" stop-color="#8354e9"/></linearGradient></defs>
+                <path d="M130 18 215 78 219 166 130 240 42 165 43 78Z" fill="#6c3cca" fill-opacity=".12" stroke="#9e70ff" stroke-opacity=".42"/>
+                <g fill="url(#facet)" stroke="url(#edge)" stroke-width="1.2">
+                  <path d="M130 33 205 88 130 82 56 88Z"/><path d="M56 88 130 82 93 131 53 158Z" opacity=".8"/><path d="M130 82 205 88 207 159 168 131Z" opacity=".68"/><path d="M53 158 93 131 130 180 130 226Z" opacity=".84"/><path d="M207 159 168 131 130 180 130 226Z" opacity=".58"/>
+                  <path d="M130 82 168 131 130 180 93 131Z" opacity=".95"/><path d="M130 33 130 82 56 88Z" opacity=".55"/>
+                </g>
+                <path d="M130 33 130 226M56 88l151 71m-2-71L53 158" fill="none" stroke="#f4dcff" stroke-opacity=".55"/>
+              </svg>
+            </div>
           </div>
-        </fieldset>
-        <fieldset>
-          <legend>Цели и возможности</legend>
-          <div class="fields">
-            <label>Цель продвижения<input name="goal" placeholder="Например, 20 заявок на занятие"></label>
-            <label>Срок достижения цели<input name="deadline" placeholder="Например, 4 недели"></label>
-            <label>Бюджет<input name="budget" placeholder="Например, 0 ₽ или 5 000 ₽"></label>
-            <label>Доступное рабочее время<input name="hours" placeholder="Например, 3 часа в неделю"></label>
-            <label class="wide">Команда и ресурсы<textarea name="resources" rows="2" placeholder="Люди, материалы, оборудование"></textarea></label>
-            <label class="wide">Доступные каналы продвижения<textarea name="channels" rows="2" placeholder="Например, сообщество, рассылка или партнёр"></textarea></label>
-            <label class="wide">Ограничения и запреты<textarea name="constraints" rows="2" placeholder="Что нельзя использовать или превышать"></textarea></label>
-            <label class="wide">Дополнительные сведения<textarea name="extra" rows="2" placeholder="Важные детали, которые ещё не указаны"></textarea></label>
-          </div>
-        </fieldset>
-        <button type="submit" class="button primary submit">Сформировать промпт</button>
-      </form>
-      <section class="card result" id="result-panel" aria-labelledby="result-title">
-        <div class="card-title"><div><p class="eyebrow">Результат</p><h2 id="result-title">Готовый промпт</h2></div><span class="version">V4</span></div>
-        <textarea id="result" aria-labelledby="result-title" readonly spellcheck="false" placeholder="Готовый текст появится после заполнения брифа. Можно начать с демонстрационного примера."></textarea>
-        <div class="result-actions"><button type="button" class="button primary" id="copy" disabled>Скопировать</button><button type="button" class="button secondary" id="download" disabled>Скачать TXT</button></div>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-        <a class="button chat" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Открыть ChatGPT</a>
-        <p class="muted note">Поля остаются в браузере. В ChatGPT вы вставляете готовый запрос самостоятельно.</p>
-      </section>
+          <div class="diagram-labels inputs"><span>Ниша</span><span>Аудитория</span><span>Цели</span><span>Бюджет</span><span>Ресурсы</span></div>
+          <div class="diagram-labels outputs"><span>Позиционирование</span><span>Каналы</span><span>План действий</span><span>Показатели</span></div>
+          <span class="core-label" aria-hidden="true">ЯДРО V4</span>
+        </div>
+        <figcaption id="diagram-caption"><span>Бриф проекта</span><span aria-hidden="true">⟶</span><span>Блоки будущей стратегии</span></figcaption>
+      </figure>
     </section>
-    <section class="shell guide" id="guide">
-      <div class="section-title"><p class="eyebrow">Как пользоваться</p><h2>От брифа к стратегии</h2></div>
-      <div class="guide-grid">
-        <article class="card"><h3>Опишите проект</h3><p>Укажите конкретную цель и ограничения. Если параметр неизвестен, оставьте поле пустым или так и напишите.</p></article>
-        <article class="card"><h3>Соберите промпт</h3><p>Нажмите «Сформировать промпт», затем скопируйте запрос или сохраните его в TXT.</p></article>
-        <article class="card"><h3>Получите стратегию</h3><p>Вставьте запрос в новый чат ChatGPT. Сверьте предложенные действия, суммы и сроки с вашим брифом.</p></article>
+
+    <section class="builder shell" id="builder" aria-labelledby="builder-title">
+      <div class="section-head">
+        <div><p class="kicker"><span></span> Рабочая область</p><h2 id="builder-title">Конструктор</h2></div>
+        <p>Для быстрого старта достаточно описания проекта. Остальное можно заполнить по шагам.</p>
+      </div>
+      <div class="workspace">
+        <aside class="step-rail" aria-label="Навигация по брифу">
+          <div class="progress-label"><label for="progress">Заполнено</label><span id="progress-value">0 из 13</span></div>
+          <progress id="progress" max="13" value="0">0</progress>
+          <ol class="steps" aria-label="Этапы">
+            <li><button type="button" data-step="0" aria-current="step"><span>01</span> <b>Продукт и ниша</b><i class="step-marker" aria-hidden="true"></i></button></li>
+            <li><button type="button" data-step="1"><span>02</span> <b>Аудитория</b></button></li>
+            <li><button type="button" data-step="2"><span>03</span> <b>Цели и сроки</b></button></li>
+            <li><button type="button" data-step="3"><span>04</span> <b>Бюджет и ресурсы</b></button></li>
+            <li><button type="button" data-step="4"><span>05</span> <b>Каналы и ограничения</b></button></li>
+            <li><button type="button" data-step="5"><span>06</span> <b>Готовый промпт</b></button></li>
+          </ol>
+          <p class="draft" id="draft-status" role="status">Черновик хранится в браузере</p>
+        </aside>
+
+        <div class="editor">
+          <div class="editor-top"><span id="step-position">Шаг 1 из 6</span><div><a href="#examples">Загрузить пример ↓</a><button type="button" id="clear" form="project-form">Очистить</button></div></div>
+          <p class="sr-only" id="editor-status" role="status"></p>
+          <form id="project-form" novalidate>
+            <section class="step-panel" data-panel="0" aria-labelledby="step-product">
+              <h3 id="step-product" tabindex="-1">Продукт и ниша</h3>
+              <p>Опишите, что вы предлагаете и какую задачу решает проект.</p>
+              <div class="fields">
+                <label>Описание проекта <span class="required" aria-hidden="true">*</span><textarea name="description" required rows="4" placeholder="Например, мастерская обслуживает комнатные растения в небольших офисах…"></textarea></label>
+                <div class="field-pair">
+                  <label>Название проекта<input name="name" placeholder="Например, Городская мастерская"></label>
+                  <label>Тип проекта<select name="type"><option value="">Не указан</option><option>Бизнес или коммерческая услуга</option><option>Общественная инициатива</option><option>Образовательный проект</option><option>Культурный проект</option><option>Цифровой продукт</option><option value="custom">Свой вариант</option></select></label>
+                </div>
+                <label id="custom-wrap" hidden>Свой тип проекта<input name="customType" placeholder="Например, студенческий клуб"></label>
+              </div>
+            </section>
+            <section class="step-panel" data-panel="1" aria-labelledby="step-audience" hidden>
+              <h3 id="step-audience" tabindex="-1">Целевая аудитория</h3>
+              <p>Укажите, кто принимает решение и где вы можете с ним связаться.</p>
+              <div class="fields">
+                <label>Целевая аудитория<textarea name="audience" rows="3" placeholder="Например, администраторы небольших офисов"></textarea></label>
+                <label>География продвижения<input name="geography" placeholder="Город, район или онлайн"></label>
+              </div>
+            </section>
+            <section class="step-panel" data-panel="2" aria-labelledby="step-goal" hidden>
+              <h3 id="step-goal" tabindex="-1">Цели и сроки</h3>
+              <p>Уточните, какое действие засчитывается и когда измерять результат.</p>
+              <div class="fields">
+                <label>Цель продвижения<textarea name="goal" rows="3" placeholder="Например, пять оплат от новых клиентов"></textarea></label>
+                <label>Срок достижения цели<input name="deadline" placeholder="Например, четыре недели"></label>
+              </div>
+            </section>
+            <section class="step-panel" data-panel="3" aria-labelledby="step-budget" hidden>
+              <h3 id="step-budget" tabindex="-1">Бюджет и ресурсы</h3>
+              <p>Если продвижение бесплатное, укажите 0 ₽. Неизвестные параметры можно пропустить.</p>
+              <div class="fields">
+                <div class="field-pair">
+                  <label>Бюджет<input name="budget" placeholder="Например, 0 ₽ или 5 000 ₽ на пилот"></label>
+                  <label>Доступное рабочее время<input name="hours" placeholder="Например, три часа в неделю"></label>
+                </div>
+                <label>Команда и ресурсы<textarea name="resources" rows="3" placeholder="Исполнители, материалы, оборудование"></textarea></label>
+              </div>
+            </section>
+            <section class="step-panel" data-panel="4" aria-labelledby="step-channels" hidden>
+              <h3 id="step-channels" tabindex="-1">Каналы и ограничения</h3>
+              <p>Перечислите доступные площадки и условия, которые важно соблюдать.</p>
+              <div class="fields">
+                <label>Доступные каналы продвижения<textarea name="channels" rows="2" placeholder="Сайт, сообщество, рассылка или партнёр"></textarea></label>
+                <label>Ограничения и запреты<textarea name="constraints" rows="2" placeholder="Например, публикации только после согласования"></textarea></label>
+                <label>Дополнительные сведения<textarea name="extra" rows="2" placeholder="Например, доля оплат после заявки пока неизвестна"></textarea></label>
+              </div>
+            </section>
+            <section class="step-panel output" data-panel="5" aria-labelledby="step-result" hidden>
+              <h3 id="step-result" tabindex="-1">Готовый промпт <span>V4</span></h3>
+              <p>Просмотрите текст и вставьте его в ChatGPT. Бриф остаётся в этом браузере до вашего действия.</p>
+              <textarea id="result" aria-label="Текст готового промпта" rows="10" readonly spellcheck="false"></textarea>
+              <div class="output-actions">
+                <button class="button primary" id="copy" type="button" disabled>Скопировать</button>
+                <button class="button secondary" id="download" type="button" disabled>Скачать TXT</button>
+                <a class="button secondary" id="chat" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Открыть ChatGPT ↗</a>
+              </div>
+              <p id="status" role="status"></p>
+              <a class="text-link" id="show-strategy" href="#strategy" hidden>Открыть сохранённую стратегию ↓</a>
+            </section>
+            <div class="editor-bottom">
+              <button class="button secondary" id="back" type="button" hidden>← Назад</button>
+              <button class="button secondary" id="next" type="button">Далее →</button>
+              <button class="button primary" id="generate" type="submit">Сформировать промпт <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
-    <section class="shell benefits" id="benefits" aria-labelledby="benefits-title">
-      <div class="section-title"><h2 id="benefits-title">Преимущества генератора</h2></div>
-      <div class="benefit-grid">
-        <article class="card benefit"><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3'/><path d='M12 2v3m0 14v3M2 12h3m14 0h3'/></svg></span><div><h3>Под вашу нишу</h3><p>Запрос опирается на ваш проект, его географию и цель.</p></div></article>
-        <article class="card benefit"><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='5' y='3' width='14' height='18' rx='2'/><path d='M9 8h6m-6 4h6m-6 4h4'/></svg></span><div><h3>Бриф по полям</h3><p>Форма собирает исходные данные в понятное описание проекта.</p></div></article>
-        <article class="card benefit"><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M16 3v4M8 3v4M3 10h18m-12 5h6m-3-2v4'/></svg></span><div><h3>Бюджет, сроки и ресурсы</h3><p>Промпт просит строить план в пределах доступных денег, часов и возможностей команды.</p></div></article>
-        <article class="card benefit"><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='9' cy='8' r='3'/><path d='M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m5 9v-2a6 6 0 0 0-3-5'/></svg></span><div><h3>Целевая аудитория</h3><p>В запросе есть анализ потребностей аудитории и выбор подходящих каналов.</p></div></article>
-        <article class="card benefit"><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='4' y='5' width='16' height='16' rx='2'/><path d='M9 5V3h6v2m-7 7 2 2 4-4m-6 7h8'/></svg></span><div><h3>План продвижения</h3><p>Промпт запрашивает приоритеты, мероприятия, сроки и ответственных.</p></div></article>
-        <article class="card benefit"><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M4 3v17h17M8 16v-4m5 4V8m5 8V5'/></svg></span><div><h3>Показатели эффективности</h3><p>В запросе предусмотрены показатели и способы измерить результат.</p></div></article>
-        <article class="card benefit"><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M12 22c4-2 7-5 7-9V6l-7-3-7 3v7c0 4 3 7 7 9Z'/><path d='M12 8v5m0 3h.01'/></svg></span><div><h3>Ограничения и риски</h3><p>Укажите запреты и узкие места. Промпт просит учесть их и предложить корректировки.</p></div></article>
-        <article class="card benefit"><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='8' y='8' width='12' height='12' rx='2'/><path d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2m4-3h4m-4 3h4'/></svg></span><div><h3>Готовый запрос</h3><p>Заполните бриф и получите текст для ChatGPT без самостоятельной разработки промпта.</p></div></article>
-        <article class="card benefit"><span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M4 11h16v9H4zm2 0V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5m-8 4h4'/></svg></span><div><h3>Бесплатный конструктор</h3><p>Запрос собирается в браузере без ключа API и регистрации на сайте.</p></div></article>
+
+    <section class="examples shell" id="examples" aria-labelledby="examples-title">
+      <div class="section-head">
+        <div><p class="kicker"><span></span> Демонстрация</p><h2 id="examples-title">Попробуйте на примере</h2></div>
+        <p>Выберите готовый бриф из исследования и посмотрите, какой ответ на V4 был получен для этой ниши.</p>
       </div>
+      <div class="case-picker" aria-label="Ниши для демонстрации">
+        <button type="button" data-case="N6" aria-pressed="true"><span>Сервис</span><b>Растения в офисах</b><i aria-hidden="true">↗</i></button>
+        <button type="button" data-case="N7" aria-pressed="false"><span>Культурный проект</span><b>Коллекция открыток</b><i aria-hidden="true">↗</i></button>
+        <button type="button" data-case="N8" aria-pressed="false"><span>Студия</span><b>Учебные подкасты</b><i aria-hidden="true">↗</i></button>
+      </div>
+      <div class="case-brief"><p id="case-brief"></p><button class="button primary" id="load-case" type="button">Заполнить бриф <span aria-hidden="true">↗</span></button></div>
+      <article class="strategy" id="strategy" aria-labelledby="strategy-title">
+        <header><div><p class="kicker"><span></span> Архив ответов V4</p><h3 id="strategy-title" tabindex="-1">Пример стратегии</h3><p>Сохранённый ответ из исследования. Генерация в реальном времени здесь не запускается.</p></div><a class="text-link" id="strategy-source" href="https://github.com/kubsu-ai-student/promotion-prompt-benchmark/blob/main/experiments/gpt-comparison-results.jsonl">Источник ↗</a></header>
+        <div id="strategy-sections"></div>
+      </article>
     </section>
-    <section class="project" id="project" aria-labelledby="project-title">
-      <div class="shell">
-        <article class="card project-card">
-          <div>
-            <h2 id="project-title">В основе генератора</h2>
-            <p>Инструмент разработан в рамках курсового проекта Кубанского государственного университета. В его основе — исследование пяти версий промптов на девяти тестовых нишах.</p>
-          </div>
-          <div>
-            <h3>Что включает готовый запрос</h3>
-            <ul class="project-list">
-              <li>Анализ продукта и ниши</li>
-              <li>Определение целевой аудитории</li>
-              <li>Разработку позиционирования</li>
-              <li>Выбор каналов продвижения</li>
-              <li>План мероприятий</li>
-              <li>Показатели эффективности</li>
-              <li>Учёт ресурсов, ограничений и рисков</li>
-            </ul>
-          </div>
-        </article>
-      </div>
+
+    <section class="project shell" id="project">
+      <img src="mark.svg" alt="" width="46" height="46">
+      <div><h2>Основано на исследовании</h2><p>Конструктор разработан в рамках курсового проекта Кубанского государственного университета. Он добавляет ваш бриф к исходной версии промпта V4.</p></div>
+      <a class="text-link" href="https://github.com/kubsu-ai-student/promotion-prompt-benchmark/blob/main/analysis/summary.md">Документация ↗</a>
     </section>
   </main>
-  <footer class="shell footer"><span>Генератор стратегий продвижения</span><div class="footer-links"><a href="#builder">К конструктору</a><a href="https://github.com/kubsu-ai-student/promotion-prompt-benchmark/blob/main/analysis/summary.md">Документация исследования</a></div></footer>
+  <footer class="shell footer"><span>Стратегия · Генератор промптов</span><a href="#">В начало ↑</a></footer>
 </body>
 </html>
