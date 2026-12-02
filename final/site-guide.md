@@ -1,5 +1,7 @@
 # Генератор стратегий продвижения
 
+[Открыть генератор на GitHub Pages](https://kubsu-ai-student.github.io/strategy-generator/)
+
 ## Локальный запуск
 
 Из корня проекта запустите команду и откройте [http://127.0.0.1:8765/](http://127.0.0.1:8765/).
@@ -47,8 +49,8 @@ python -m http.server 8765 --bind 127.0.0.1 --directory docs
 
 ## GitHub Pages
 
-После утверждения версии разместите папку `docs/` целиком в ветке для публикации. В **Settings → Pages → Build and deployment** выберите **Deploy from a branch**, нужную ветку и **/docs**. Если содержимое `docs/` скопировано в корень отдельного репозитория, выберите **/ (root)**. Дождитесь публикации и откройте адрес из настроек. [Настройка источника публикации](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+Содержимое `docs/` опубликовано из отдельного [репозитория сайта](https://github.com/kubsu-ai-student/strategy-generator). В **Settings → Pages → Build and deployment** установлены **Deploy from a branch**, ветка **main** и папка **/ (root)**. После будущих обновлений копируйте в этот репозиторий утверждённую версию `docs/` целиком. [Настройка источника публикации](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-GitHub Free поддерживает Pages для публичных репозиториев. Чтобы сохранить исследовательский репозиторий закрытым, для бесплатного размещения можно добавить в отдельный публичный репозиторий только содержимое `docs/`, включая три модельных кейса и их сохранённые ответы. Ссылки на приватную документацию и исходные записи доступны пользователям с доступом к исследовательскому репозиторию. [Условия GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+Публичный репозиторий содержит сайт, включая три модельных кейса и их сохранённые ответы. Исследовательский репозиторий остаётся закрытым. Для перехода по ссылкам на исходные записи и исследовательскую документацию нужен доступ к нему.
 
 Предыдущая версия сайта хранится в локальном коммите `e0a29c4`. Посмотреть её файлы можно через `git show e0a29c4:docs/index.html` или извлечь папку `docs/` командой `git archive --format=zip --output=site-before-redesign.zip e0a29c4 docs`.
