@@ -84,6 +84,7 @@ section[id], article[id] { scroll-margin-top: 24px; }
 .kicker > span, .diagram-head i { display: inline-block; flex: 0 0 7px; height: 7px; transform: rotate(45deg); background: currentColor; }
 .hero h1 { margin: 19px 0 27px; font-size: clamp(3rem, 6.15vw, 5.85rem); line-height: 1.01; letter-spacing: -.067em; font-weight: 800; }
 .hero h1 > span, .hero h1 > em { display: block; }
+.hero-title-first { word-spacing: .12em; }
 .hero h1 em { color: var(--accent); font-style: normal; }
 .hero-description { max-width: 44ch; color: var(--muted); font-size: clamp(.99rem, 1.36vw, 1.19rem); line-height: 1.65; }
 .hero-actions, .output-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px 22px; }
