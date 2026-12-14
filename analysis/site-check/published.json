@@ -1,0 +1,85 @@
+{
+  "url": "https://kubsu-ai-student.github.io/strategy-generator/",
+  "date": "2026-12-14T12:14:48.076Z",
+  "browser": "158.0.8127.108",
+  "checks": [
+    {
+      "width": 1440,
+      "limit": "6 000 ₽ на весь срок"
+    },
+    {
+      "width": 1440,
+      "restore": true,
+      "clipboard": true,
+      "txt": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "limit": "3 000 ₽"
+    },
+    {
+      "width": 1440,
+      "limit": "4 327 ₽"
+    },
+    {
+      "width": 1440,
+      "limit": "0 ₽"
+    },
+    {
+      "width": 1440,
+      "limit": ""
+    },
+    {
+      "width": 1440,
+      "limit": "1 245 ₽"
+    },
+    {
+      "width": 1440,
+      "limit": "1 245 ₽"
+    },
+    {
+      "width": 1440,
+      "legacyDraft": true
+    },
+    {
+      "width": 390,
+      "limit": "6 000 ₽ на весь срок"
+    },
+    {
+      "width": 390,
+      "restore": true,
+      "clipboard": true,
+      "txt": true,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "limit": "3 000 ₽"
+    },
+    {
+      "width": 390,
+      "limit": "4 327 ₽"
+    },
+    {
+      "width": 390,
+      "limit": "0 ₽"
+    },
+    {
+      "width": 390,
+      "limit": ""
+    },
+    {
+      "width": 390,
+      "limit": "1 245 ₽"
+    },
+    {
+      "width": 390,
+      "limit": "1 245 ₽"
+    },
+    {
+      "width": 390,
+      "legacyDraft": true
+    }
+  ]
+}

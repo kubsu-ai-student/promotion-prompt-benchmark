@@ -168,6 +168,12 @@ function readDraft() {
       if (typeof draft.fields[name] === "string") form.elements.namedItem(name).value = draft.fields[name];
     }
     loadedCase = Object.hasOwn(DEMOS, draft.loadedCase) ? draft.loadedCase : null;
+    // Migrate only the exact old preset. Keep user-edited descriptions intact.
+    if (loadedCase && description.value === DEMOS[loadedCase].originalBrief) {
+      description.value = DEMOS[loadedCase].fields.description;
+      draft.fields.description = description.value;
+      writeStorage(draftKey, JSON.stringify(draft));
+    }
     const step = Number.isInteger(draft.current) && panels[draft.current] ? draft.current : 0;
     if (step === finalStep && value("description")) generateResult({animate: false, focus: false, save: false});
     else showStep(step === finalStep ? 0 : step, {animate: false, focus: false, save: false});
@@ -228,7 +234,7 @@ copy.addEventListener("click", async () => {
 
 download.addEventListener("click", () => {
   if (!result.value) return;
-  const file = new Blob(["\uFEFF", result.value, "\n"], {type: "text/plain;charset=utf-8"});
+  const file = new Blob([result.value], {type: "text/plain;charset=utf-8"});
   const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
@@ -255,7 +261,7 @@ function selectCase(id) {
   selectedCase = id;
   const demo = DEMOS[id];
   caseButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.case === id)));
-  document.querySelector("#case-brief").textContent = demo.fields.description;
+  document.querySelector("#case-brief").textContent = demo.originalBrief;
   strategyTitle.textContent = demo.fields.name;
   const source = document.querySelector("#strategy-source");
   source.href = "https://github.com/kubsu-ai-student/promotion-prompt-benchmark/blob/main/" + demo.source;
